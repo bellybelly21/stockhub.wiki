@@ -10,7 +10,7 @@ Historial de ejecuciones de carga y estrés sobre **StockHub Backend (QA)** corr
 
 ---
 <details>
-<summary><strong>Prueba 1 – Load test básico (18/11/2026) | ✅ 0.00% Error | P95: 193.70 ms</strong></summary>
+### <summary><strong>Prueba 1 – Load test básico (18/11/2026) | ✅ 0.00% Error | P95: 193.70 ms</strong></summary>
 
 Se realizó una prueba de carga básica enviando 125 peticiones HTTP GET al endpoint /api/health del servidor en Railway stockhub backend env QA.
 
