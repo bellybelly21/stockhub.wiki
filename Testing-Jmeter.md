@@ -118,7 +118,7 @@ Tercera ejecución, esta vez utilizando la suite completa de JMeter contra el en
 
 ---
 
-### Desglose de resultados por fase
+**Desglose de resultados por fase**
 
 | Grupo de Prueba | Objetivo | Rendimiento Promedio | Estado / Errores | Observaciones |
 | :--- | :--- | :---: | :---: | :--- |
@@ -135,14 +135,14 @@ Tercera ejecución, esta vez utilizando la suite completa de JMeter contra el en
 
 ---
 
-### Análisis de resultados y causa raíz
+**Análisis de resultados y causa raíz**
 
 - **Estabilidad en lecturas y seguridad:** El sistema es altamente robusto para operaciones de lectura (`GET`) y validaciones de seguridad. Los filtros de payload y fuerza bruta (Rate Limit) detuvieron ataques en un promedio de `200 ms`.
 - **Fallo crítico en transacciones de escritura:** Se detectó un cuello de botella severo al intentar escribir datos concurrentes (`POST /api/sales` y `POST /api/movements`).
   - **Deadlocks / Lock Timeout:** El uso de bloqueos pesados (`FOR UPDATE`) provocó que múltiples peticiones compitieran por la misma fila de inventario, generando tiempos de espera extremos (hasta `11,399 ms`).
   - **Exhaustión de conexiones:** Estos tiempos de espera prolongados probablemente saturaron el *Connection Pool* de la aplicación, derivando en excepciones no controladas en el servidor y devolviendo múltiples **Errores HTTP 500**.
   
-### Oportunidades de mejora y siguientes pasos
+**Oportunidades de mejora y siguientes pasos**
 
 1. **Reescribir estrategia de concurrencia:** Evaluar la migración de *Pessimistic Locking* (`FOR UPDATE`) a *Optimistic Locking* (campo `version` en BD) para evitar deadlocks de 11 segundos.
 2. **Manejo de Excepciones (Try/Catch):** Interceptar las fallas de la base de datos y mapearlas a códigos HTTP amigables (ej. `409 Conflict` o `400 Bad Request`) para evitar exponer un `500 Internal Server Error`.
