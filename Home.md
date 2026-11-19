@@ -36,7 +36,7 @@ El ecosistema de **StockHub** está compuesto por **3 servicios desplegados en R
 
 ---
 
-## 🔄 Flujo de Despliegue (GitHub Actions → Railway)
+## Flujo de Despliegue
 
 El proyecto cuenta con **3 workflows automatizados** en `.github/workflows/`:
 
