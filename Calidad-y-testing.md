@@ -1,16 +1,34 @@
-# 📊 Resultados de Pruebas de Rendimiento (JMeter)
+# Resultados de Pruebas de Rendimiento (JMeter)
 
 Historial de ejecuciones de carga y estrés sobre **StockHub Backend (QA)** correspondientes al ciclo **18/11/2026 – 18/12/2026**.
 
-## Resumen Histórico de Ejecuciones
+## Resumen histórico
 
 | Fecha | ID Prueba | Tipo | Endpoint(s) | Usuarios | P95 | Error % | Estado |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
 | 18/11/2026 | **Prueba 1** | Load Test (Básica) | `GET /api/health` | 25 | 193.70 ms | 0.00% | ✅ Completada |
 
----
+<br/>
+
+## ¿Cómo correr una prueba de Jmeter?
+1. **Preparar el test (VS Code):** Define qué flujo vas a probar, guarda el `.jmx` en `tests/performance/` y asegúrate de usar & en las URLs.
+2. **Configurar CI/CD:** Si añadiste variables `${__P(VAR)}` al `.jmx`, agrégalas como `-JVAR=${{ secrets.SECRET }}` en `.github/workflows/load-testing.yml`.
+3. **Ejecutar en QA:** Haz commit en tu rama, después abre un PR hacia main. En GitHub Actions, espera a que termine el despliegue y corra Load Testing (JMeter QA).
+4. **Ver resultados en local:**
+* Descarga y descomprime el ZIP en la sección Artifacts del workflow.
+* Abre `html-report/index.html` en tu navegador para ver los gráficos, o abre CMD en tu carpeta `...\apache-jmeter-5.6.3\bin`, ejecuta `jmeter.bat`, y carga `results.jtl` en un Listener (View Results Tree o Aggregate Report).
+5. Validar antes del Merge: Confirma 0% de error en flujos normales, códigos 401/413/429 correctos en seguridad y cero errores 500/502. Si todo cumple, haz merge del PR.
+
+<br/>
+
+## Pruebas Jmeter ejecutadas
+
 <details>
-### <summary><strong>Prueba 1 – Load test básico (18/11/2026) | ✅ 0.00% Error | P95: 193.70 ms</strong></summary>
+<summary>
+<strong>
+Prueba 1 – Load test básico (18/11/2026) | ✅ 0.00% Error | P95: 193.70 ms
+</strong>
+</summary>
 
 Se realizó una prueba de carga básica enviando 125 peticiones HTTP GET al endpoint /api/health del servidor en Railway stockhub backend env QA.
 
