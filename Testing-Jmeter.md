@@ -7,6 +7,7 @@ Historial de ejecuciones de carga y estrés sobre **StockHub Backend (QA)** corr
 | Fecha | ID Prueba | Tipo | Endpoint(s) | Usuarios | P95 | Error % | Estado |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
 | 18/11/2026 | **Prueba 1** | Load Test (Básica) | `GET /api/health` | 25 | 193.70 ms | 0.00% | ✅ Completada |
+| 19/11/2026 | **Prueba 2** | Load Test (Duplicada) | `GET /api/health` | 25 | 279.40 ms | 0.00% | ✅ Completada |
 
 <br/>
 
@@ -57,4 +58,41 @@ Se realizó una prueba de carga básica enviando 125 peticiones HTTP GET al endp
 
 
 Link del artifact: [[https://github.com/bellybelly21/stockhub/actions/runs/44391530134/artifacts/14467459845]]
+</details>
+
+<details>
+<summary>
+<strong>
+Prueba 2 – Load test básico / Repetibilidad (19/11/2026) | ✅ 0.00% Error | P95: 279.40 ms
+</strong>
+</summary>
+
+Segunda ejecución de control sobre el endpoint `/api/health` en el entorno QA de Railway para verificar la estabilidad y repetibilidad de los tiempos de respuesta bajo la misma carga concurrente.
+
+| Parámetro | Valor Configurado |
+| :--- | :--- |
+| **Servicio / Entorno** | StockHub Backend – QA (Railway) |
+| **Endpoint evaluado** | `HTTPS GET /api/health` (Puerto 443, `QA_API_HOST`) |
+| **Fecha y hora** | 19/11/2026 (14:21) |
+| **Carga de usuarios** | 25 usuarios concurrentes (`num_threads: 25`) |
+| **Rampa e iteraciones** | 10s ramp-up (`ramp_time: 10`) × 5 loops (`loops: 5`) = **125 peticiones** |
+| **Validación / Aserciones** | Sin aserciones configuradas (acción ante error: `continue`) |
+
+---
+
+| Endpoint | Muestras | Errores | Promedio | Mín / Máx | P95 | P99 | Throughput | Apdex |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `GET /api/health` | 125 | 0 (0.00%) | 171.26 ms | 117 / 1315 ms | 279.40 ms | 1225.30 ms | 12.25 req/s | 0.988 |
+
+---
+
+<img width="1500" alt="image" src="https://github.com/user-attachments/assets/594b041d-f38f-4286-b6ea-7de28b2640fb" />
+
+---
+
+- **Repetibilidad y estabilidad:** Se confirma **0.00% de errores** y un throughput constante (`12.25 req/s` frente a `12.36 req/s` en la Prueba 1), manteniendo un índice Apdex excelente (`0.988`).
+- **Comportamiento de latencia (cola P99):** Aunque la mediana se mantuvo en `121 ms`, se observó un pico aislado de `1315 ms` en el percentil `99.20`, comportamiento esperado en contenedores compartidos en la nube (calentamiento de conexiones o latencia de red puntual).
+- **Siguiente paso:** Con la línea base de infraestructura validada en dos corridas consecutivas, la **Prueba 3** ejecutará la suite completa multi-escenario (Flujo POS, Concurrencia de Stock, Consultas Pesadas y Seguridad).
+
+Link del artifact: [[https://github.com/bellybelly21/stockhub/actions/runs/44574642806/artifacts/14557710133]]
 </details>
