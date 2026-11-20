@@ -19,7 +19,7 @@ Bienvenido a la Wiki oficial de **StockHub**. Aquí encontrarás la arquitectura
 
 ---
 
-## Resumen
+## Servicios
 
 El ecosistema de **StockHub** está compuesto por **3 servicios desplegados en Railway**, gestionados a través de **2 entornos aislados** (`QA` y `Producción`):
 
