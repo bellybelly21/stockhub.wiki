@@ -1,3 +1,6 @@
+
+<img width="70" alt="image" src="https://github.com/user-attachments/assets/02dfce7d-2345-4bff-99ec-a6da0e4f66c4" />
+
 # StockHub – Documentación
 
 Bienvenido a la Wiki oficial de **StockHub**. Aquí encontrarás la arquitectura del sistema, diagramas varios, el flujo de despliegue automatizado (CI/CD), la configuración de entornos y los reportes de rendimiento.
