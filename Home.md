@@ -6,12 +6,13 @@ Bienvenido a la Wiki oficial de **StockHub**. Aquí encontrarás la arquitectura
 
 ## Índice
 
-* **[Arquitectura y servicios](/):** Detalle técnico del Backend, Frontend y base de datos.
-* **[Diagramas varios](/):** Lista de diagramas que explican un poco la lógica y arquitectura de Stockhub.
-* **[Pipelines CI/CD (GitHub Actions)](/):** Funcionamiento de los 3 workflows de despliegue hacia Railway.
+* **[Guía de inicio rápido](/):** Prerrequisitos (Node/Postgres), instalación local, setup del .env y comandos de inicio.
+* **[Arquitectura de StockHub](/):** Diagrama de componentes, esquema de base de datos (Prisma) y catálogo de servicios.
+* **[API reference](/):** Autenticación, listado de endpoints REST y respuestas HTTP estándar.
+* **[DevOps y CI/CD](/):** Explicación profunda de los 3 workflows de GitHub Actions y configuración en Railway.
 * **[Entornos y variables](/):** Configuración de QA y producción, secretos y dominios.
 * **[Resultados de pruebas de calidad y testing](/):** Historial de pruebas de carga, estrés y métricas de rendimiento.
-* **[Guía de desarrollo local](/):** Pasos para levantar el proyecto en local.
+* **[Runbooks (Operaciones)](/):** Guías de contingencia: restauración de DB, rotación de secretos y lectura de logs.
 
 ---
 
