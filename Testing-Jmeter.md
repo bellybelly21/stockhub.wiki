@@ -9,6 +9,7 @@ Historial de ejecuciones de carga y estrés sobre **StockHub Backend (QA)** corr
 | 18/11/2026 | **Prueba 1** | Load Test (Básica) | `GET /api/health` | 25 | 193.70 ms | 0.00% | ✅ Completada |
 | 19/11/2026 | **Prueba 2** | Load Test (Duplicada) | `GET /api/health` | 25 | 279.40 ms | 0.00% | ✅ Completada |
 | 19/11/2026 | **Prueba 3** | Load, Stress & Security (Suite) | Múltiples (POS, Stock, Auth, Seguridad) | 42 (Totales) | > 11,000 ms (Picos) | ⚠️ Errores 500 | ❌ Fallida (Cuellos de botella) |
+| 19/11/2026 | **Prueba 4** | Load, Stress & Security (Suite) | Múltiples (POS, Stock, Auth, Seguridad) | 42 (Totales) | > 13,200 ms (Picos) | ⚠️ Errores 500 y 400 | ❌ Fallida (Cuellos de botella y validación) |
 
 <br/>
 
@@ -148,6 +149,75 @@ Tercera ejecución, esta vez utilizando la suite completa de JMeter contra el en
 2. **Manejo de Excepciones (Try/Catch):** Interceptar las fallas de la base de datos y mapearlas a códigos HTTP amigables (ej. `409 Conflict` o `400 Bad Request`) para evitar exponer un `500 Internal Server Error`.
 3. **Optimizar Timeouts (Fail-Fast):** Reducir el timeout de la base de datos a `2-3 segundos`. Es preferible rechazar la transacción rápidamente que mantener conexiones colgadas que boten el servidor entero.
 4. **Auditar Idempotencia:** Revisar por qué el reintento de venta devolvió éxito en `~300 ms` a pesar de que el primer intento falló por timeout.
+
+Link del artifact: [[https://github.com/bellybelly21/stockhub/actions/runs/44585813845/artifacts/14559438966]]
+</details>
+
+<details>
+<summary>
+<strong>
+Prueba 4 – Carga, concurrencia y seguridad (20/11/2026) | ❌ Fallida | Picos de latencia: > 13.2s
+</strong>
+</summary>
+
+Cuarta ejecución utilizando la suite completa de JMeter contra el entorno QA de Railway. El objetivo fue validar flujos de negocio completos (POS), someter la base de datos a condiciones de carrera (concurrencia), probar consultas pesadas y validar las defensas de seguridad y tamaño de carga útil.
+
+| Parámetro | Valor Configurado |
+| :--- | :--- |
+| **Servicio / Entorno** | StockHub Backend – QA (`stockhub-qa.up.railway.app`) |
+| **Endpoints evaluados** | `/api/auth/login`, `/api/products`, `/api/movements`, `/api/sales`, `/api/stock/global`, `/api/users` |
+| **Fecha y hora** | 20/11/2026 (Ejecución secuencial por grupos: `serialize_threadgroups=true`) |
+| **Carga de usuarios** | 42 hilos distribuidos (1 Setup, 15 POS, 15 Concurrencia, 10 Consultas, 1 Seguridad) |
+| **Rampa e iteraciones** | Setup (1x1), POS (15 hilos / 5s ramp / 3 loops), Concurrencia (15 hilos / 0s ramp / 2 loops), Consultas (10 hilos / 2s ramp / 3 loops), Seguridad (1 hilo / 1 loop). |
+| **Validación / Aserciones** | Códigos HTTP (`200`, `201`, `400`, `401`, `413`, `429`) y payload (`"success":true`). |
+
+---
+
+**Desglose de resultados por fase**
+
+| Grupo de Prueba | Objetivo | Rendimiento Promedio (Rango) | Estado / Errores | Observaciones |
+| :--- | :--- | :---: | :---: | :--- |
+| **0. Setup QA** | Login Admin, extracción de IDs y carga de 500 uds | 563 – 1800 ms | ✅ 0.00% | Preparación exitosa. El login inicial absorbió el *cold start* de conexión (981 ms). |
+| **1. Flujo POS (Lecturas)** | Login Cajero, Catálogo y Búsqueda Rápida | 345 – 1301 ms | ✅ 0.00% | Lecturas estables en su mayoría (400-800 ms), con leve degradación puntual (> 1s) cuando coincidían con escrituras. |
+| **1. Flujo POS (Escritura)** | `POST /api/sales` e Idempotencia | 992 – **13,250 ms** | ❌ **13.33% Error** (6 de 45 ventas `500`) | Picos de hasta 13.25s. Tras fallar con `500`, el reintento de idempotencia (`1.5`) respondió `201 Created` en 344–5224 ms. |
+| **2. Race Condition** | Venta concurrente (`FOR UPDATE`) y Movimientos | 552 – **11,112 ms** | ❌ **16.67% Error** (10 de 60 `500`) | 6 errores `500` en ventas (`2.1`) y 4 errores `500` en movimientos (`2.2`) bajo ráfaga simultánea (`ramp_time=0`). |
+| **3. Consultas Pesadas** | Inventario Global (filtros) y Paginación (`page=50`) | 344 – 483 ms | ✅ 0.00% | Rendimiento óptimo y sin degradación bajo 10 hilos concurrentes. |
+| **4. Seguridad** | JWT inválido, Payload >10KB y Rate Limit Login | 165 – 418 ms | ⚠️ **1 Fallo de Aserción** | JWT (`401`) y Rate Limit (`429`) funcionaron, pero el Payload >10KB devolvió `400 Bad Request` en lugar de `413`. |
+
+---
+
+<img width="1500" alt="image" src="https://github.com/user-attachments/assets/73fe76b8-9953-4d67-bbb8-ae4cb33fcbd2" />
+
+
+---
+
+**Auditoría Técnica del Script JMeter (Diseño y Sesgos)**
+
+- **Sesgo de contención artificial (Hotspot único):** En `0.2 GET Catalogo`, el script extrae **un único** `PRODUCT_ID` (`match_numbers=1`) y todos los 30 hilos de los grupos 1 y 2 operan simultáneamente sobre esa misma fila en la base de datos. Esto estresa el bloqueo a nivel de fila (*row-level lock*), pero no refleja tráfico POS distribuido real.
+- **Ausencia de *Think Time* (Timers):** No existen `Constant Timer` o `Uniform Random Timer` entre peticiones. Un cajero real tarda segundos entre buscar un producto y cobrar; al omitir pausas, 15 hilos generan una presión de transacciones por segundo (TPS) equivalente a decenas de cajas reales.
+- **Contaminación de métricas por reintento forzado (`1.5`):** El paso `1.5 POST Idempotencia` se ejecuta inmediatamente después de cada venta sin condicionales. Cuando la venta original (`1.4`) falla por *timeout* (`500` tras 6.6s–13.2s), el reintento (`1.5`) vuelve a ejecutar la creación desde cero (tardando hasta 5.2s en el hilo `1-9`) en lugar de leer una respuesta cacheada, inflando las métricas.
+- **Falso negativo en reportes agregados de Seguridad:** JMeter marca con `success=false` todas las peticiones que devuelven códigos HTTP `4xx` (`401` y `429`) a pesar de que las `ResponseAssertion` las validan como correctas. Esto ocurre porque en los *Samplers* de seguridad no está marcada la opción **"Ignore Status"**.
+
+---
+
+**Análisis de resultados y causa raíz**
+
+- **Colapso por contención de bloqueos (`FOR UPDATE`):** En el Grupo 2 (`ramp_time=0`), 15 hilos impactaron exactamente al mismo milisegundo (`1795119414555` - `14571`) contra la misma fila de stock. La cola de espera por el bloqueo pesimista escaló linealmente desde `1.4s` hasta superar el *lock timeout* o el *connection pool timeout* del servidor (~6s–13s), provocando excepciones no controladas (`500 Internal Server Error`).
+- **Impacto de la ausencia de *Fail-Fast* en el Pool de Conexiones:** Mientras los hilos esperan el bloqueo de base de datos durante 8 a 13 segundos, mantienen ocupadas las conexiones del pool de Node/Java/Python y de PostgreSQL/MySQL en Railway, provocando que peticiones vecinas (como los movimientos de bodega `2.2`) también caigan en cascada con error `500`.
+- **Discrepancia en el filtro de tamaño de Payload (`400` vs `413`):** En la prueba `4.2`, el servidor recibió un payload de `13,056 bytes` (`garbage` de 12.5 KB + array `items: []` vacío). El framework (probablemente validación de esquema DTO/Joi/Zod) validó primero que `items` estaba vacío y devolvió `400 Bad Request` antes de que el middleware de límite de cuerpo (`body-parser` / Nginx / Envoy) rechazara la petición con `413 Payload Too Large`.
+
+---
+
+**Oportunidades de mejora y siguientes pasos**
+
+1. **Ajustar el script de JMeter (Eliminación de sesgos):**
+   - Marcar **"Ignore Status"** en las *Response Assertions* del Grupo 4 para que los códigos `401` y `429` esperados se reporten como `success=true` en el dashboard HTML.
+   - Utilizar `match_numbers=0` (aleatorio) al extraer productos en `0.2` para el **Grupo 1 (POS)**, dejando el producto único exclusivo para el **Grupo 2 (Race Condition)**.
+   - Agregar un `Uniform Random Timer` (ej. 500ms–1500ms) en el Grupo 1 para simular tiempos humanos de operación en caja.
+   - En la prueba `4.2` (Payload Gigante), enviar un `item` válido acompañado de un campo extra gigante para asegurar que supere la validación de esquema y pruebe realmente el límite de tamaño HTTP (`413`).
+2. **Optimización de Backend y Base de Datos:**
+   - **Migrar a *Optimistic Locking* o actualizaciones atómicas:** Reemplazar `SELECT ... FOR UPDATE` por un `UPDATE products SET stock = stock - :qty WHERE id = :id AND stock >= :qty` (operación atómica sin bloqueo de lectura previo) o control de versión optimista con reintentos cortos.
+   - **Configurar *Fail-Fast* y manejo de excepciones:** Reducir el `lock_timeout` de la base de datos a `2000 ms` y capturar los errores de concurrencia/timeout en el backend para responder `409 Conflict` o `503 Service Unavailable` con cabecera `Retry-After`, evitando errores `500` genéricos.
 
 Link del artifact: [[https://github.com/bellybelly21/stockhub/actions/runs/44585813845/artifacts/14559438966]]
 </details>
