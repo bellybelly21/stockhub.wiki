@@ -9,7 +9,7 @@ Bienvenido a la Wiki oficial de **StockHub**. Aquí encontrarás la arquitectura
 
 ## Índice
 
-* **[Guía de inicio rápido](/):** Prerrequisitos (Node/Postgres), instalación local, setup del .env y comandos de inicio.
+* **[Guía de inicio rápido](/):** Prerrequisitos (Node), instalación local, setup del .env y comandos de inicio.
 * **[Arquitectura de StockHub](/):** Diagrama de componentes, esquema de base de datos (Prisma) y catálogo de servicios.
 * **[API reference](/):** Autenticación, listado de endpoints REST y respuestas HTTP estándar.
 * **[DevOps y CI/CD](/):** Explicación profunda de los 3 workflows de GitHub Actions y configuración en Railway.
