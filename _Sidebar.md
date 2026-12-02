@@ -7,8 +7,9 @@
   <br /><br />
   <img src="https://img.shields.io/badge/ESTADO-PROYECTO%20FINALIZADO-059669?style=for-the-badge" alt="Proyecto Finalizado" />
   <br />
+  <img src="https://img.shields.io/badge/Stack-Express%20%20%7C%20React%20%20%7C%20PostgreSQL-334155?style=flat-square" alt="Stack" />
+  <br />
   <img src="https://img.shields.io/badge/Versión-1.0.0--rc.1%20MVP-1E293B?style=flat-square" alt="Versión 1.0.0-rc.1" />
-  <img src="https://img.shields.io/badge/Stack-Node%2020%20%7C%20React%2019-334155?style=flat-square" alt="Stack" />
 </div>
 
 ---
