@@ -1,7 +1,7 @@
 <div align="start">
-  <img width="50" alt="image" src="https://github.com/user-attachments/assets/02dfce7d-2345-4bff-99ec-a6da0e4f66c4" />
+  <img width="70" alt="image" src="https://github.com/user-attachments/assets/02dfce7d-2345-4bff-99ec-a6da0e4f66c4" />
   <br />
-  <strong>StockHub ERP</strong>
+  <strong><h2>StockHub ERP</h2></strong>
   <br />
   <sub>Documentación</sub>
   <br /><br />
