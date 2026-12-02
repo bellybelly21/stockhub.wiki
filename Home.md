@@ -11,7 +11,7 @@ Bienvenido a la Wiki oficial de **StockHub**. Aquí encontrarás la arquitectura
 
 * **[Guía de inicio rápido](/bellybelly21/stockhub/wiki/1.-Guía-de-inicio-rápido):** Prerrequisitos (Node), instalación local, setup del .env y comandos de inicio.
 * **[Arquitectura de StockHub](/bellybelly21/stockhub/wiki/2.-Arquitectura-de-Stockhub):** Diagrama de componentes, esquema de base de datos (Prisma) y catálogo de servicios.
-* **[API reference](/):** Autenticación, listado de endpoints REST y respuestas HTTP estándar.
+* **[API reference](/bellybelly21/stockhub/wiki/3.-API-Reference):** Autenticación, listado de endpoints REST y respuestas HTTP estándar.
 * **[DevOps y CI/CD](/):** Explicación profunda de los 3 workflows de GitHub Actions y configuración en Railway.
 * **[Entornos y variables](/):** Configuración de QA y producción, secretos y dominios.
 * **[Resultados de pruebas de calidad y testing](/):** Historial de pruebas de carga, estrés y métricas de rendimiento.
