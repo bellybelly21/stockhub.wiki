@@ -1,4 +1,4 @@
-<div align="center">
+<div align="start">
   <img width="50" alt="image" src="https://github.com/user-attachments/assets/02dfce7d-2345-4bff-99ec-a6da0e4f66c4" />
   <br />
   <strong>StockHub ERP</strong>
@@ -15,19 +15,19 @@
 
 ### Inicio
 * [[Inicio|Home]]
-* [[1. Guía de Inicio Rápido|Guia-de-Inicio-Rapido]]
+* [[1. Guía de Inicio Rápido|1.-Guía-de-inicio-rápido]]
 
 ### Ingeniería y Diseño
-* [[2. Arquitectura del Sistema|Arquitectura]]
-* [[3. Referencia de API REST|API-Reference]]
+* [[2. Arquitectura de Stockhub|2.-Arquitectura-de-Stockhub]]
+* [[3. Referencia de API REST|3.-API-Reference]]
 
 ### Infraestructura y Calidad
-* [[4. DevOps y CI/CD|DevOps-y-CICD]]
-* [[5. Entornos y Variables|Entornos-y-Variables]]
-* [[6. Pruebas de Calidad y QA|Pruebas-de-Calidad-y-Rendimiento]]
+* [[4. DevOps y CI/CD|4.-DevOps-y-CI-CD]]
+* [[5. Entornos y Variables|5.-Entornos-y-variables]]
+* [[6. Resultados de pruebas de Calidad y testing|6.-Resultados-de-pruebas-de-calidad-y-testing]]
 
 ### Operaciones
-* [[7. Runbooks y DRP|Runbooks-Operaciones]]
+* [[7. Runbooks y DRP|7.-Runbooks-(Operaciones)]]
 
 ---
 
