@@ -3,7 +3,7 @@
   <br />
   <strong>StockHub ERP</strong>
   <br />
-  <sub>Documentación Técnica Oficial</sub>
+  <sub>Documentación</sub>
   <br /><br />
   <img src="https://img.shields.io/badge/ESTADO-PROYECTO%20FINALIZADO-059669?style=for-the-badge" alt="Proyecto Finalizado" />
   <br />
