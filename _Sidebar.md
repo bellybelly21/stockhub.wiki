@@ -33,7 +33,8 @@
 ---
 
 ### Gestión y Repositorio
-* [GitHub Projects — Tablero StockHub](https://github.com/users/bellybelly21/projects/2)
+* [GitHub Projects — Tablero de backlog de StockHub](https://github.com/users/bellybelly21/projects/2)
+* [GitHub Projects — Tablero de mantención de Stockhub](https://github.com/users/bellybelly21/projects/3)
 * [Repositorio Principal](https://github.com/bellybelly21/stockhub)
 * [Issues y Seguimiento](https://github.com/bellybelly21/stockhub/issues)
 * [Pull Requests](https://github.com/bellybelly21/stockhub/pulls)
