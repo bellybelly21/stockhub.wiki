@@ -9,7 +9,7 @@
   <br />
   <img src="https://img.shields.io/badge/Stack-Express%20%20%7C%20React%20%20%7C%20PostgreSQL-334155?style=flat-square" alt="Stack" />
   <br />
-  <img src="https://img.shields.io/badge/Versión-1.0.0--rc.1%20MVP-1E293B?style=flat-square" alt="Versión 1.0.0-rc.1" />
+  <img src="https://img.shields.io/badge/Versión-1.0.0-1E293B?style=flat-square" alt="Versión 1.0.0-rc.1" />
 </div>
 
 ---
@@ -48,6 +48,6 @@
 
 **Estado del Proyecto**
 
-> **Fase:** MVP Entregado (`v1.0.0-rc.1`)  
+> **Fase:** MVP en producción (`v1.0.0`)  
 > **Motor BD:** PostgreSQL 18 + Prisma 7  
 > **DRP:** RPO 8h / RTO 4h
